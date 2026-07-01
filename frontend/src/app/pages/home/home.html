@@ -1,0 +1,484 @@
+<nav class="navbar navbar-expand-lg navbar-dark shadow">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-3">
+
+            🚀 OfferPilot AI
+
+        </a>
+
+        <span class="text-white">
+
+            AI Career Command Centre
+
+        </span>
+
+    </div>
+
+</nav>
+
+<div class="container py-5">
+
+    <!-- Hero -->
+
+    <div class="text-center mb-5">
+
+        <h1 class="display-4 fw-bold">
+
+            AI Resume Analyzer
+
+        </h1>
+
+        <p class="text-secondary fs-5">
+
+            Upload your Resume and compare it with any Job Description using AI.
+
+        </p>
+
+    </div>
+
+    <div class="row">
+
+        <!-- LEFT PANEL -->
+
+        <div class="col-lg-5">
+
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+
+                <h3 class="mb-4">
+
+                    📄 Resume Upload
+
+                </h3>
+
+                <input
+                    type="file"
+                    class="form-control"
+                    accept=".pdf,.doc,.docx"
+                    (change)="onResumeSelected($event)">
+
+                <small
+                    class="text-danger"
+                    *ngIf="resumeError">
+
+                    {{resumeError}}
+
+                </small>
+
+                <div
+                    class="alert alert-success mt-3"
+                    *ngIf="resumeFileName">
+
+                    ✅ {{resumeFileName}}
+
+                </div>
+
+                <hr>
+
+                <h5>
+
+                    💼 Job Description
+
+                </h5>
+
+                <textarea
+                    class="form-control"
+                    rows="10"
+                    placeholder="Paste Job Description..."
+                    [(ngModel)]="jobDescription">
+
+                </textarea>
+
+                <small
+                    class="text-danger"
+                    *ngIf="jobDescriptionError">
+
+                    {{jobDescriptionError}}
+
+                </small>
+
+                <button
+                    class="btn btn-primary btn-lg w-100 mt-4"
+                    (click)="analyzeResume()"
+                    [disabled]="isLoading">
+
+                    <span *ngIf="!isLoading">
+
+                        ✨ Analyze Resume
+
+                    </span>
+
+                    <span *ngIf="isLoading">
+
+                        <span
+                            class="spinner-border spinner-border-sm me-2">
+
+                        </span>
+
+                        Analyzing...
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="col-lg-7">
+
+            <div
+                class="card shadow-lg border-0 rounded-4 p-4"
+                *ngIf="matchScore>0">
+
+                <h2>
+
+                    📊 Resume Analysis
+
+                </h2>
+
+                <hr>
+
+                <div class="text-center">
+
+                    <h1
+                        class="display-2 fw-bold text-success">
+
+                        {{matchScore}}%
+
+                    </h1>
+
+                    <div class="progress">
+
+                        <div
+                            class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                            [style.width.%]="matchScore">
+
+                        </div>
+
+                    </div>
+                    <p class="text-muted mt-3">
+
+    Resume matches the Job Description based on detected technical skills.
+
+</p>
+
+                </div>
+
+                <div class="alert alert-info mt-4">
+
+    <strong>🤖 AI Insight</strong>
+
+    <br>
+
+    {{aiInsight}}
+
+</div>
+
+<!-- Resume Summary -->
+
+<div class="card shadow-sm mt-4 p-4">
+
+    <h3>📄 Resume Summary</h3>
+
+    <p>{{resumeSummary}}</p>
+
+</div>
+
+<!-- Strengths -->
+
+<div class="card shadow-sm mt-4 p-4">
+
+    <h3>💪 Strengths</h3>
+
+    <div>
+
+        <span
+            *ngFor="let skill of strengths"
+            class="badge bg-success me-2 mb-2">
+
+            {{skill}}
+
+        </span>
+
+    </div>
+
+</div>
+
+<!-- Recommendations -->
+
+<div class="card shadow-sm mt-4 p-4">
+
+    <h3>💡 AI Recommendations</h3>
+
+    <ul class="mb-0">
+
+        <li
+            *ngFor="let item of recommendations">
+
+            {{item}}
+
+        </li>
+
+    </ul>
+
+</div>
+
+<hr>
+
+<h4>
+
+    ❌ Missing Skills
+
+</h4>
+
+                <div class="mb-4">
+
+                    <span
+                        *ngFor="let skill of missingSkills"
+                        class="badge bg-danger me-2 mb-2 p-3">
+
+                        {{skill}}
+
+                    </span>
+
+                </div>
+
+                <hr>
+
+                <h4>
+
+                    🎯 Interview Questions
+
+                </h4>
+
+                <div *ngIf="interviewQuestions.length === 0"
+     class="alert alert-warning">
+
+    No interview questions generated.
+
+</div>
+
+<div
+    *ngFor="let question of interviewQuestions"
+    class="card p-3 mb-3 border-start border-4 border-primary">
+
+    {{question}}
+
+</div>
+                                <hr>
+
+                <!-- Mock Interview -->
+
+                <h3 class="mt-4">
+
+                    🎤 AI Mock Interview
+
+                </h3>
+
+                <p class="text-muted">
+
+                    Practice role-specific interview questions.
+
+                </p>
+
+                <button
+                    class="btn btn-success mb-4"
+                    (click)="startInterview()"
+                    *ngIf="!interviewStarted">
+
+                    ▶ Start Mock Interview
+
+                </button>
+
+                <div
+                    *ngIf="interviewStarted"
+                    class="card border-primary p-4">
+
+                    <h4 class="mb-3">
+
+                        {{currentQuestion}}
+
+                    </h4>
+
+                    <textarea
+                        class="form-control"
+                        rows="6"
+                        placeholder="Type your answer..."
+                        [(ngModel)]="currentAnswer">
+
+                    </textarea>
+
+                    <button
+                        class="btn btn-primary mt-3"
+                        (click)="submitAnswer()">
+
+                        Submit Answer
+
+                    </button>
+
+                </div>
+
+                <!-- Feedback -->
+
+                <div
+                    class="card mt-4 border-success p-4"
+                    *ngIf="interviewFeedback">
+
+                    <h4>
+
+                        ⭐ AI Feedback
+
+                    </h4>
+
+                    <h2 class="text-success">
+
+                        {{interviewScore}}
+
+                    </h2>
+
+                    <p>
+
+                        {{interviewFeedback}}
+
+                    </p>
+
+                    <button
+                        class="btn btn-warning"
+                        (click)="nextQuestion()">
+
+                        Next Question →
+
+                    </button>
+
+                </div>
+
+                <hr>
+
+                <!-- Learning Roadmap -->
+
+                <h3>📚 Recommended Learning Roadmap</h3>
+
+<div class="row mt-3">
+
+    <div
+        class="col-md-4"
+        *ngFor="let item of recommendations">
+
+        <div class="card shadow-sm p-3 text-center">
+
+            <h5>{{item}}</h5>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="alert alert-primary mt-4">
+
+    <h3>🤖 AI Career Coach</h3>
+
+    <p>{{aiInsight}}</p>
+
+</div>
+                
+
+                  <h3 class="mt-4">
+
+    📋 Suggested Companies
+
+</h3>
+
+<table class="table table-hover mt-3">
+
+    <thead>
+
+        <tr>
+
+            <th>Company</th>
+
+            <th>Status</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr>
+
+            <td>Google</td>
+
+            <td>
+
+                <span class="badge bg-success">
+
+                    Recommended
+
+                </span>
+
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>Microsoft</td>
+
+            <td>
+
+                <span class="badge bg-success">
+
+                    Recommended
+
+                </span>
+
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>Amazon</td>
+
+            <td>
+
+                <span class="badge bg-success">
+
+                    Recommended
+
+                </span>
+
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="bg-dark text-white text-center py-4 mt-5">
+
+    <h5>
+
+        🚀 OfferPilot AI
+
+    </h5>
+
+    <p>
+
+        AI Career Operations Platform powered by Angular, Spring Boot & Lemma SDK
+
+    </p>
+
+</footer>

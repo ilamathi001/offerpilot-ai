@@ -1,0 +1,160 @@
+body{
+    background:#eef3f8;
+    font-family: "Segoe UI",sans-serif;
+}
+
+/* Navbar */
+
+.navbar{
+
+    background:linear-gradient(90deg,#2563eb,#4f46e5);
+
+}
+
+/* Hero */
+
+.display-4{
+
+    color:#1e293b;
+
+}
+
+.text-secondary{
+
+    color:#64748b!important;
+
+}
+
+/* Cards */
+
+.card{
+
+    border:none;
+
+    border-radius:20px;
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.12);
+
+}
+
+/* Upload */
+
+input[type=file]{
+
+    padding:12px;
+
+}
+
+/* Textarea */
+
+textarea{
+
+    resize:none;
+
+}
+
+/* Buttons */
+
+.btn{
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    transform:scale(1.02);
+
+}
+
+/* Progress */
+
+.progress{
+
+    height:22px;
+
+    border-radius:20px;
+
+}
+
+.progress-bar{
+
+    font-weight:bold;
+
+}
+
+/* Badges */
+
+.badge{
+
+    font-size:15px;
+
+    padding:12px;
+
+    border-radius:20px;
+
+}
+
+/* Interview Cards */
+
+.border-start{
+
+    border-left-width:6px!important;
+
+}
+
+/* Feedback */
+
+.alert{
+
+    border-radius:15px;
+
+}
+
+/* Table */
+
+.table{
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+}
+
+/* Footer */
+
+footer{
+
+    background:#0f172a;
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+    .display-4{
+
+        font-size:34px;
+
+    }
+
+    .card{
+
+        margin-bottom:25px;
+
+    }
+
+}

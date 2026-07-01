@@ -1,0 +1,10 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+body{
+
+    background:#eef2f7;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+}
